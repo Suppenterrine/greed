@@ -1,0 +1,47 @@
+# greed — Project Context Configuration
+# Copy this file to ~/.config/greed/projects.yaml and adapt the paths to your machine.
+
+projects:
+  # Example 1: A large, heterogeneous project with many doc directories
+  myproject:
+    root: /home/user/Projects/myproject/docs
+    title: "My Project"
+    strategy: auto          # auto = collect all *.md recursively
+    exclude:
+      - archive/**           # Skip entire archive tree
+      - test-protocols/**    # Skip test artifacts
+      - old/**               # Skip legacy docs
+      - node_modules/**      # Just in case
+    priority:               # Order matters: these appear first
+      - NORTHSTAR.md
+      - PRINCIPLES.md
+      - CONVENTIONS.md
+      - ROADMAP.md
+      - CHANGE-GOVERNANCE.md
+      - reference/*.md
+      - research/*.md
+
+  # Example 2: A minimal research repo — just dump everything
+  research:
+    root: /home/user/Projects/thesis/notes
+    title: "Thesis Notes"
+    strategy: auto
+    exclude: []
+    priority:
+      - NORTHSTAR.md
+      - README.md
+      - "*.md"
+
+  # Example 3: Explicit file list (no auto-walk)
+  handbook:
+    root: /home/user/Projects/handbook
+    title: "Team Handbook"
+    strategy: manual
+    include:
+      - intro.md
+      - onboarding/*.md
+      - api/*.md
+    exclude:
+      - api/draft-*.md
+    priority:
+      - intro.md
