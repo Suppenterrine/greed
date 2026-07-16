@@ -1,0 +1,14 @@
+function greed --description "Gather project context for LLM consumption"
+    # Allow override via environment variable for other machines
+    if test -z "$GREED_REPO"
+        set -l GREED_REPO /home/user/.../greed  # <- Change to your actual repo location
+    end
+
+    if not test -f "$GREED_REPO/main.py"
+        echo "Error: greed not found at \$GREED_REPO ($GREED_REPO)" >&2
+        echo "Set GREED_REPO to your greed installation path." >&2
+        return 1
+    end
+
+    uv run --project $GREED_REPO python $GREED_REPO/main.py $argv
+end
